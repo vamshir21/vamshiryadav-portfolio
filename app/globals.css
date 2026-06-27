@@ -1,11 +1,13 @@
 :root {
-  --bg-dark: #111111;
-  --bg-darker: #0a0a0a;
-  --lego-yellow: #FFD700;
-  --lego-yellow-dark: #ccac00;
-  --lego-yellow-glow: rgba(255, 215, 0, 0.4);
-  --border-dark: #333333;
-  --border-thick: 4px solid #000;
+  --bg-dark: #0a0a0a;
+  --bg-darker: #050505;
+  --lego-yellow: #fde047; /* Brighter, premium yellow */
+  --lego-yellow-dark: #eab308;
+  --lego-yellow-glow: rgba(253, 224, 71, 0.6);
+  --neon-blue: #3b82f6;
+  --neon-blue-glow: rgba(59, 130, 246, 0.6);
+  --border-dark: #222222;
+  --border-thick: 3px solid #000;
   --text-light: #f8fafc;
   --text-muted: #94a3b8;
   --shadow-lego: 6px 6px 0px #000;
@@ -17,7 +19,8 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-  transition: all 0.2s ease-in-out;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  /* Custom Batarang Cursor for everything interactive */
 }
 
 body {
@@ -25,6 +28,8 @@ body {
   color: var(--text-light);
   font-family: var(--font-inter), system-ui, sans-serif;
   line-height: 1.6;
+  /* Bat cursor */
+  cursor: url('/classic_logo_cursor.png') 16 16, auto;
 }
 
 h1, h2, h3, h4, h5, h6, .batman-font {
@@ -33,9 +38,21 @@ h1, h2, h3, h4, h5, h6, .batman-font {
   text-transform: uppercase;
 }
 
-a {
+a, button {
+  cursor: url('/classic_logo_cursor.png') 16 16, pointer;
   text-decoration: none;
   color: inherit;
+}
+
+/* Gotham Rain Background */
+.gotham-rain {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: 
+    linear-gradient(to bottom, transparent, var(--bg-dark)),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.08'/%3E%3C/svg%3E");
 }
 
 /* Layout Utilities */
@@ -49,101 +66,198 @@ a {
   padding: 4rem 0;
 }
 
-/* Lego Block Components */
+/* Premium Lego Block Components with Glassmorphism & Stud Textures */
 .lego-card {
-  background-color: var(--bg-darker);
-  border: var(--border-thick);
-  border-radius: 8px; /* Slight rounding like lego bricks */
-  padding: 2rem;
-  box-shadow: var(--shadow-lego);
+  background-color: rgba(15, 15, 15, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  padding: 2.5rem;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.1);
   margin-bottom: 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+/* The Lego Studs */
+.lego-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: 
+    radial-gradient(circle at 10px 10px, rgba(255, 255, 255, 0.03) 2px, transparent 3px),
+    radial-gradient(circle at 10px 10px, rgba(0, 0, 0, 0.3) 3px, transparent 4px);
+  background-size: 20px 20px;
+  opacity: 0.6;
 }
 
 .lego-card:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: 8px 8px 0px var(--lego-yellow);
+  transform: translateY(-5px);
+  box-shadow: 0 30px 60px rgba(0,0,0,0.8), 0 0 20px var(--neon-blue-glow), inset 0 1px 0 rgba(255,255,255,0.2);
+  border-color: rgba(59, 130, 246, 0.3); /* Blue neon hint */
 }
 
+/* Lego Buttons */
 .lego-button {
-  display: inline-block;
-  background-color: var(--lego-yellow);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--lego-yellow), var(--lego-yellow-dark));
   color: #000;
   font-family: var(--font-bebas), sans-serif;
   font-size: 1.25rem;
-  padding: 0.75rem 1.5rem;
+  padding: 0.75rem 2rem;
   border: var(--border-thick);
-  border-radius: 6px;
+  border-radius: 8px;
   box-shadow: var(--shadow-lego-sm);
-  cursor: pointer;
+  cursor: inherit;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.1em;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+/* Shiny reflection on button */
+.lego-button::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(to right, transparent, rgba(255,255,255,0.5), transparent);
+  transform: skewX(-20deg);
+  z-index: -1;
+  transition: all 0.5s;
+}
+
+.lego-button:hover::after {
+  left: 150%;
 }
 
 .lego-button:hover {
-  background-color: #ffe033;
+  box-shadow: 0 0 20px var(--lego-yellow-glow);
+  transform: translateY(-2px);
 }
 
 .lego-button:active {
-  transform: translate(4px, 4px);
+  transform: translate(2px, 2px);
   box-shadow: 0px 0px 0px #000;
 }
 
 .lego-button-secondary {
-  background-color: var(--bg-darker);
-  color: var(--lego-yellow);
+  background: linear-gradient(135deg, #222, #111);
+  color: var(--text-light);
+  border-color: #444;
 }
 
 .lego-button-secondary:hover {
-  background-color: var(--bg-dark);
-  color: #ffe033;
+  border-color: var(--lego-yellow);
+  color: var(--lego-yellow);
+  box-shadow: 0 0 15px rgba(255,255,255,0.2);
 }
 
 .lego-tag {
   display: inline-block;
-  background-color: #222;
+  background: rgba(0, 0, 0, 0.6);
   color: var(--text-light);
-  border: 2px solid #000;
-  border-radius: 4px;
-  padding: 0.25rem 0.75rem;
+  border: 1px solid #333;
+  border-radius: 6px;
+  padding: 0.35rem 0.85rem;
   font-size: 0.85rem;
   font-weight: 600;
   box-shadow: 2px 2px 0px #000;
-  margin: 0.25rem;
+  margin: 0.3rem;
+  backdrop-filter: blur(4px);
 }
 
 .lego-tag:hover {
   border-color: var(--lego-yellow);
   color: var(--lego-yellow);
+  box-shadow: 0 0 10px var(--lego-yellow-glow);
+  transform: scale(1.05);
+}
+
+/* Comic Glitch Text Effect */
+.glitch {
+  position: relative;
+  display: inline-block;
+}
+
+.glitch::before, .glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.8;
+}
+
+.glitch::before {
+  color: #0ff;
+  z-index: -1;
+  animation: glitch-anim-1 3s infinite linear alternate-reverse;
+}
+
+.glitch::after {
+  color: #f0f;
+  z-index: -2;
+  animation: glitch-anim-2 2.5s infinite linear alternate-reverse;
+}
+
+@keyframes glitch-anim-1 {
+  0% { clip-path: inset(20% 0 80% 0); transform: translate(-2px, 1px); }
+  20% { clip-path: inset(60% 0 10% 0); transform: translate(2px, -1px); }
+  40% { clip-path: inset(40% 0 50% 0); transform: translate(-2px, 2px); }
+  60% { clip-path: inset(80% 0 5% 0); transform: translate(2px, -2px); }
+  80% { clip-path: inset(10% 0 70% 0); transform: translate(-1px, 1px); }
+  100% { clip-path: inset(30% 0 50% 0); transform: translate(1px, -1px); }
+}
+
+@keyframes glitch-anim-2 {
+  0% { clip-path: inset(10% 0 60% 0); transform: translate(2px, 1px); }
+  20% { clip-path: inset(30% 0 20% 0); transform: translate(-2px, -1px); }
+  40% { clip-path: inset(70% 0 10% 0); transform: translate(2px, 2px); }
+  60% { clip-path: inset(20% 0 50% 0); transform: translate(-2px, -2px); }
+  80% { clip-path: inset(50% 0 30% 0); transform: translate(1px, 1px); }
+  100% { clip-path: inset(5% 0 80% 0); transform: translate(-1px, -1px); }
 }
 
 /* Specific page styles */
 .hero-title {
-  font-size: 5rem;
-  line-height: 1;
+  font-size: 5.5rem;
+  line-height: 0.9;
   color: var(--lego-yellow);
-  text-shadow: 4px 4px 0px #000;
+  text-shadow: 4px 4px 0px #000, 0 0 20px rgba(253, 224, 71, 0.4);
   margin-bottom: 1rem;
 }
 
 @media (max-width: 768px) {
   .hero-title {
-    font-size: 3.5rem;
+    font-size: 4rem;
   }
 }
 
 .hero-subtitle {
-  color: var(--text-muted);
+  color: var(--text-light);
   font-size: 1.25rem;
-  max-width: 600px;
-  margin-bottom: 2rem;
+  max-width: 650px;
+  margin-bottom: 2.5rem;
+  font-weight: 500;
+  text-shadow: 1px 1px 2px #000;
 }
 
 .section-title {
-  font-size: 3rem;
+  font-size: 3.5rem;
   color: var(--text-light);
   margin-bottom: 2rem;
   position: relative;
   display: inline-block;
+  text-shadow: 2px 2px 0px #000;
 }
 
 .section-title::after {
@@ -153,13 +267,13 @@ a {
   left: 0;
   width: 100%;
   height: 4px;
-  background-color: var(--lego-yellow);
+  background: linear-gradient(90deg, var(--lego-yellow), transparent);
 }
 
-/* Grid Layouts */
+/* Masonry Grid Layouts */
 .grid-2 {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
   gap: 2rem;
 }
 
@@ -167,7 +281,11 @@ a {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 1.5rem;
-  margin-top: 1.5rem;
+  margin-top: 2rem;
+  background: rgba(0,0,0,0.4);
+  padding: 1.5rem;
+  border-radius: 8px;
+  border-left: 4px solid var(--lego-yellow);
 }
 
 @media (max-width: 768px) {
@@ -180,10 +298,11 @@ a {
   position: sticky;
   top: 0;
   z-index: 50;
-  background-color: rgba(10, 10, 10, 0.9);
-  backdrop-filter: blur(10px);
-  border-bottom: 2px solid var(--border-dark);
+  background-color: rgba(5, 5, 5, 0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255,255,255,0.05);
   padding: 1rem 0;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.5);
 }
 
 .nav-container {
@@ -194,30 +313,87 @@ a {
 
 .nav-links {
   display: flex;
-  gap: 1.5rem;
+  gap: 2rem;
 }
 
 .nav-link {
   font-family: var(--font-bebas), sans-serif;
-  font-size: 1.2rem;
+  font-size: 1.3rem;
   color: var(--text-muted);
+  position: relative;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: -4px;
+  left: 0;
+  background-color: var(--lego-yellow);
+  transition: width 0.3s;
 }
 
 .nav-link:hover {
-  color: var(--lego-yellow);
+  color: var(--text-light);
+  text-shadow: 0 0 10px rgba(255,255,255,0.5);
+}
+
+.nav-link:hover::after {
+  width: 100%;
 }
 
 .footer {
-  border-top: 2px solid var(--border-dark);
-  padding: 2rem 0;
+  border-top: 1px solid rgba(255,255,255,0.05);
+  padding: 4rem 0;
   text-align: center;
   color: var(--text-muted);
-  font-size: 0.9rem;
+  font-size: 0.95rem;
+  position: relative;
+  overflow: hidden;
 }
 
 .batman-quote {
   color: var(--lego-yellow);
   font-family: var(--font-bebas), sans-serif;
-  font-size: 1.2rem;
+  font-size: 1.4rem;
   margin-top: 1rem;
+  text-shadow: 0 0 15px var(--lego-yellow-glow);
+}
+
+/* Batman Crazy Animations */
+@keyframes bat-slide-up {
+  0% { transform: translateY(50px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes bat-zoom-in {
+  0% { transform: scale(0.9); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes bat-batarang-spin {
+  0% { transform: translateX(100vw) rotate(0deg); opacity: 0; }
+  100% { transform: translateX(0) rotate(-1080deg); opacity: 1; }
+}
+
+.animate-slide-up {
+  opacity: 0;
+}
+.animate-slide-up.in-view {
+  animation: bat-slide-up 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+.animate-zoom-in {
+  opacity: 0;
+}
+.animate-zoom-in.in-view {
+  animation: bat-zoom-in 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+.animate-spin {
+  opacity: 0;
+}
+.animate-spin.in-view {
+  animation: bat-batarang-spin 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
 }
