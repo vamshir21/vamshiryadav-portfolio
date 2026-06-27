@@ -273,7 +273,7 @@ a, button {
 /* Masonry Grid Layouts */
 .grid-2 {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 2rem;
 }
 
@@ -396,4 +396,70 @@ a, button {
 }
 .animate-spin.in-view {
   animation: bat-batarang-spin 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+/* ========================================
+   RESPONSIVE DESIGN (TABLET & MOBILE)
+   ======================================== */
+
+/* Tablet (Screens smaller than 768px) */
+@media (max-width: 768px) {
+  .hero-title {
+    font-size: 3.5rem;
+  }
+  
+  .section-title {
+    font-size: 2.5rem;
+  }
+  
+  .lego-card {
+    padding: 1.5rem;
+  }
+
+  .nav-links {
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  
+  .hero-subtitle {
+    font-size: 1.1rem;
+  }
+}
+
+/* Mobile (Screens smaller than 480px) */
+@media (max-width: 480px) {
+  .hero-title {
+    font-size: 2.5rem;
+  }
+  
+  .hero-title span {
+    font-size: 1.2rem !important;
+  }
+  
+  .section-title {
+    font-size: 2rem;
+  }
+  
+  .lego-button {
+    font-size: 1rem;
+    padding: 0.6rem 1.2rem;
+    width: 100%;
+  }
+
+  .batarang-container {
+    display: none !important; /* Hide scrolling batarang on mobile to prevent overlapping */
+  }
+
+  .footer img {
+    width: 100px !important;
+  }
+
+  .batman-quote {
+    font-size: 1.1rem !important;
+  }
+  
+  .batman-quote span {
+    font-size: 0.8rem !important;
+  }
 }

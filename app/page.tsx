@@ -163,7 +163,7 @@ export default function Home() {
       </div>
 
       {/* SCROLLING BATARANG */}
-      <div style={{
+      <div className="batarang-container" style={{
         position: 'fixed',
         right: '2rem',
         top: '20vh',
