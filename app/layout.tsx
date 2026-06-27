@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Geist, Geist_Mono } from "next/font/google";
-import ThemeToggle from "./components/theme-toggle";
+import { Inter, Bebas_Neue } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const bebas = Bebas_Neue({
+  weight: "400",
+  variable: "--font-bebas",
   subsets: ["latin"],
 });
 
@@ -38,68 +38,58 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" data-mode="dark" data-theme="aurora">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} min-h-screen bg-[var(--background)] text-[var(--text)] antialiased`}
-      >
+    <html lang="en">
+      <body className={`${inter.variable} ${bebas.variable}`}>
         {/* ================= HEADER ================= */}
-        <header className="sticky top-0 z-50 border-b border-[color-mix(in_srgb,var(--border)_60%,transparent)] bg-[var(--background)]/85 backdrop-blur">
-          <div className="mx-auto flex w-full max-w-6xl flex-col gap-4 px-6 py-4 md:flex-row md:items-center md:justify-between">
+        <header className="nav-header">
+          <div className="container nav-container" style={{ flexWrap: 'wrap', gap: '1rem' }}>
             {/* Left */}
-            <div className="flex flex-wrap items-center justify-between gap-4">
-              <Link
-                href="/"
-                className="text-lg font-semibold text-[var(--text)]"
-              >
+            <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', flexWrap: 'wrap' }}>
+              <Link href="/" className="batman-font" style={{ fontSize: '1.5rem', color: 'var(--lego-yellow)' }}>
                 Vamshi R Yadav
               </Link>
 
-             <a
-                  href="https://mail.google.com/mail/?view=cm&fs=1&to=vamshiryadav@gmail.com&su=Let’s%20Talk%20—%20Portfolio%20Inquiry&body=Hi%20Vamshi,%0D%0A%0D%0AI%20came%20across%20your%20portfolio%20and%20would%20like%20to%20connect.%0D%0A%0D%0AThanks,%0D%0A"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                    className="rounded-full border border-[var(--accent)] bg-[var(--accent)] px-4 py-2 text-xs font-semibold uppercase tracking-wide text-[var(--accent-foreground)] shadow-lg shadow-[var(--glow)] transition-all duration-300 hover:-translate-y-0.5"
-            >
-          Let&apos;s talk
-          </a>
-
+              <a
+                href="https://mail.google.com/mail/?view=cm&fs=1&to=vamshiryadav@gmail.com&su=Let’s%20Talk%20—%20Portfolio%20Inquiry"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="lego-button"
+                style={{ fontSize: '1rem', padding: '0.4rem 1rem' }}
+              >
+                Let&apos;s talk
+              </a>
             </div>
 
             {/* Right */}
-            <div className="flex flex-col gap-4 md:items-end">
-              <nav className="flex flex-wrap items-center gap-4 text-xs font-semibold uppercase tracking-[0.2em] text-[var(--muted)]">
-                {navigation.map((item) => (
-                  <Link
-                    key={item.name}
-                    href={item.href}
-                    className="transition-all duration-300 hover:text-[var(--text)]"
-                  >
-                    {item.name}
-                  </Link>
-                ))}
-              </nav>
-
-              {/* Spacer keeps navbar layout EXACTLY the same */}
-              <div className="h-10 w-20" />
-            </div>
+            <nav className="nav-links" style={{ flexWrap: 'wrap' }}>
+              {navigation.map((item) => (
+                <Link key={item.name} href={item.href} className="nav-link">
+                  {item.name}
+                </Link>
+              ))}
+            </nav>
           </div>
         </header>
 
         {/* ================= MAIN ================= */}
-        <main className="mx-auto w-full max-w-6xl px-6 py-12">
+        <main className="container" style={{ padding: '3rem 1.5rem' }}>
           {children}
         </main>
 
         {/* ================= FOOTER ================= */}
-        <footer className="border-t border-[var(--border)] bg-[var(--background)]">
-          <div className="mx-auto flex w-full max-w-6xl flex-col gap-2 px-6 py-6 text-sm text-[var(--muted)] sm:flex-row sm:items-center sm:justify-between">
-            <span>© 2025 Vamshi R Yadav. All rights reserved.</span>
-            <span>Built with Next.js, Tailwind CSS, and Vercel.</span>
+        <footer className="footer">
+          <div className="container" style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+            <div>
+              <span>© 2025 Vamshi R Yadav. All rights reserved.</span>
+            </div>
+            <div>
+              <span>Built with Next.js and Vanilla CSS (Lego Batman Style).</span>
+            </div>
+            <div className="batman-quote">
+              "I only work in black. And sometimes very, very dark grey."
+            </div>
           </div>
         </footer>
-
-        {/* ================= FIXED THEME TOGGLE ================= */}
-        <ThemeToggle />
       </body>
     </html>
   );

@@ -1,20 +1,24 @@
 export default function ResumePage() {
   return (
-    <section className="space-y-6">
-      <h1 className="text-3xl font-semibold">Resume</h1>
+    <section style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
+      <h1 className="hero-title" style={{ fontSize: '4rem' }}>Resume</h1>
 
-      <a
-        href="/resume/Vamshi_R_Yadav_Resume.pdf"
-        download
-        className="inline-block rounded bg-green-500 px-5 py-2 font-medium text-black"
-      >
-        Download Resume (PDF)
-      </a>
+      <div>
+        <a
+          href="/resume/Vamshi_R_Yadav_Resume.pdf"
+          download
+          className="lego-button"
+        >
+          Download Resume (PDF)
+        </a>
+      </div>
 
-      <iframe
-        src="/resume/Vamshi_R_Yadav_Resume.pdf"
-        className="h-[80vh] w-full rounded border border-white/10"
-      />
+      <div className="lego-card" style={{ padding: 0, overflow: 'hidden' }}>
+        <iframe
+          src="/resume/Vamshi_R_Yadav_Resume.pdf"
+          style={{ width: '100%', height: '80vh', border: 'none', display: 'block' }}
+        />
+      </div>
     </section>
   );
 }
