@@ -86,10 +86,7 @@ export default function Mobile() {
   }));
   const [view, setView] = useState<View>(() => {
     const v = current();
-    return v.screen === "room" &&
-      !location.hash &&
-      !read("visited", false) &&
-      s.motion
+    return (v.screen === "room" || v.screen === "home") && s.motion
       ? { screen: "intro", path: "/" }
       : v;
   });
@@ -175,7 +172,6 @@ export default function Mobile() {
     else minimize();
   }
   function finish() {
-    save("visited", true);
     go("room", "/#room", true);
   }
   function replay() {
@@ -201,6 +197,19 @@ export default function Mobile() {
     mix(s);
   }, [s]);
   useEffect(() => save("discoveries", found), [found]);
+  // Phones often restore the same tab after the user leaves the browser.
+  // Replay only on landing screens, never over an open app or an active intro.
+  useEffect(() => {
+    if (!s.motion || (!room && screen !== "home")) return;
+    function resume() {
+      if (document.hidden) return;
+      clearTimeout(timer.current);
+      lean(false);
+      setView({ screen: "intro", path: "/" });
+    }
+    document.addEventListener("visibilitychange", resume);
+    return () => document.removeEventListener("visibilitychange", resume);
+  }, [s.motion, screen, room]);
   useEffect(() => {
     function pop() {
       clearTimeout(timer.current);

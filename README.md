@@ -17,7 +17,7 @@ For a production build and browser checks, install Chromium with `npx playwright
 
 ## Navigation
 
-- Use **Skip intro** or Escape to go straight to the desktop. The introduction runs once per browser unless replayed. Direct routes and reduced motion bypass it.
+- Use **Skip intro** or Escape to go straight to the desktop. On desktop the introduction runs once per browser unless replayed. Direct routes and reduced motion bypass it.
 - Open **VRY** for every app. The corners icon toggles room and focus views. Escape closes menus or leaves focus mode. Drag a window title or its lower right corner. On mobile, swipe down on a title to minimise and use the stacked layers icon to switch apps.
 - Sound starts after a user gesture. Volume, motion, display and graphics settings are local to this browser. Small and large screens use separate preferences. Clear site storage to reset discovery progress.
 - The terminal is a local command simulator. Type `help` to list commands, Tab to complete and arrow keys to recall history. The system monitor uses animation frames, viewport dimensions and navigation timing.
@@ -45,6 +45,6 @@ Phones and small tablets load the interface in `src/mobile` instead of the deskt
 
 - Tap or swipe up on the notebook to advance. Skip opens the room. Tap the CRT to enter, or use a direct project or article URL.
 - **Home** restores the greeting. **Apps** lists running tasks and all apps. Minimise retains state. Closing an app clears its session. Long-press the blueprint for system options.
-- Tap **Sound** to toggle audio. Hold it for the volume settings. Phones default to muted and save their own preferences under `vry.phone`. The discovery log and intro completion are shared.
+- Tap **Sound** to toggle audio. Hold it for the volume settings. Phones default to muted and save their own preferences under `vry.phone`. The discovery log is shared. Phones replay the notebook on loading or resuming the room or launcher. Open apps and direct links keep their place. Reduced motion skips automatic playback.
 - Swipe through the CineTrack and LeanBoard galleries. Additional screenshots are from [CineTrack](https://github.com/vamshir21/CineTrack/blob/main/docs/screenshots/hero_home.jpg) and [LeanBoard](https://github.com/vamshir21/project-tracker/blob/main/images/img1.png). Pinch inside the résumé to change magnification.
 - Run `npm test` for three desktop and eight mobile viewport checks. Set `PREVIEWS` to an existing directory to collect screenshots. Set `PHONES_ONLY=1` to skip desktop checks. Chromium emulation exercises gestures and a shortened visual area for keyboard input. Verify the physical keyboard, browser chrome and safe-area insets on target devices before release.

@@ -294,7 +294,26 @@ async function checkPhones(browser, url, errors) {
     await tap("#settings [title=Minimize]");
     await snap("landscape");
     await p.setViewportSize({ width, height });
-    await p.goto(url);
+    if (width === 390) {
+      // A visitor returning from the previous version still has this key.
+      await p.evaluate(() => localStorage.setItem("visited", "true"));
+      await p.reload();
+      await visible(".sheet");
+      await tap(".skip-note");
+      await visible(".entry");
+      await p.reload();
+      await visible(".sheet");
+      await tap(".skip-note");
+      await visible(".entry");
+      // Use a fresh document, since changing just the hash is in-app navigation.
+      await p.goto(url + "projects/batdesk");
+      await visible("#cases h1");
+      await p.goto(url);
+      await visible(".sheet");
+      await tap(".skip-note");
+    } else {
+      await p.goto(url);
+    }
     await visible(".entry");
     assert(
       !assets.some((u) => /\/(room|paper)\.webp/.test(u)),
