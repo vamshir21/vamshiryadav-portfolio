@@ -87,19 +87,13 @@ export function mix(s: Settings, activate = false) {
 export function sound(kind = "click") {
   if (!ctx) return;
   if (kind === "thunder") return voice(0, 0.85, 4, 0.6, weather, 100);
-  if (kind === "pencil" || kind === "tear") {
+  if (kind === "pencil")
+    return voice(0, 0.064, 0.115, -0.3, effects, 1400 + Math.random() * 2300);
+  if (kind === "tear") {
     for (let i = 0; i < 12; i++)
       setTimeout(
-        () =>
-          voice(
-            0,
-            kind === "tear" ? 0.22 : 0.07,
-            0.09,
-            -0.3,
-            effects,
-            900 + Math.random() * 3000,
-          ),
-        i * (kind === "tear" ? 14 : 66),
+        () => voice(0, 0.22, 0.09, -0.3, effects, 900 + Math.random() * 3000),
+        i * 14,
       );
     return;
   }

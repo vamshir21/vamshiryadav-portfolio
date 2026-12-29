@@ -25,7 +25,7 @@ export function mount(host: HTMLElement, quality: string) {
   });
   scene.add(new T.AmbientLight(0xffffff, Math.PI));
   const lamp = new T.PointLight(0xffad65, 8000, 420);
-  lamp.position.set(-302, 10, 92);
+  lamp.position.set(-236, 10, 92);
   scene.add(lamp);
   function project(
     geo: T.BufferGeometry,
@@ -53,17 +53,17 @@ export function mount(host: HTMLElement, quality: string) {
     return mesh;
   }
   project(new T.PlaneGeometry(880, 510), 425, 239, -165);
-  project(new RoundedBoxGeometry(510, 410, 105, 5, 14), 425, 207, -52.5);
-  project(new RoundedBoxGeometry(460, 305, 14, 6, 14), 425, 189, 1);
+  project(new RoundedBoxGeometry(336, 269, 105, 5, 14), 422, 221, -52.5);
+  project(new RoundedBoxGeometry(293, 196, 14, 6, 14), 420, 211, 1);
   const keys: T.Mesh[] = [];
   for (let row = 0; row < 3; row++)
     for (let col = 0; col < 19; col++) {
-      const x = 217 + col * 23.3 + (col - 9) * row * 0.8;
+      const x = 276 + col * 16.7 + (col - 9) * row * 0.45;
       keys.push(
         project(
-          new RoundedBoxGeometry(21, 23, 12, 2, 2),
+          new RoundedBoxGeometry(15, 17, 7, 2, 2),
           x,
-          437 + row * 19,
+          386 + row * 14,
           75 + row * 14,
           -0.78,
         ),
@@ -71,9 +71,9 @@ export function mount(host: HTMLElement, quality: string) {
     }
   for (let i = 0; i < 4; i++)
     project(
-      new T.CylinderGeometry(10, 11, 7, 24),
-      352 + i * 37,
-      385,
+      new T.CylinderGeometry(7, 8, 5, 24),
+      375 + i * 24.5,
+      343,
       6,
       Math.PI / 2,
     );
@@ -109,7 +109,13 @@ export function mount(host: HTMLElement, quality: string) {
       18,
       Math.max(
         0,
-        Math.round(((e as PointerEvent).clientX / innerWidth - 0.255) * 36),
+        Math.round(
+          ((((e as PointerEvent).clientX - host.getBoundingClientRect().left) /
+            host.clientWidth) *
+            850 -
+            276) /
+            16.7,
+        ),
       ),
     );
     clearTimeout(released);

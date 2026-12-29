@@ -1,110 +1,154 @@
-import { useEffect, useState } from "react";
+import { useState, type CSSProperties } from "react";
 import { sound } from "./audio";
+
 const pages = [
   "Hey, stranger.",
   "I'm Vamshi R Yadav.",
-  "An AI & Machine Learning graduate\nfrom Mysuru, India.",
-  "I build things that think, learn\nand occasionally break.",
-  "I spend my days solving problems\nwith code.",
+  "An AI & Machine\nLearning graduate\nfrom Mysuru, India.",
+  "I build things that\nthink, learn and\noccasionally break.",
+  "I spend my days\nsolving problems\nwith code.",
   "And my nights...",
-  "Well, Gotham isn't going to\nsave itself.",
-  "You can call me Batman.",
+  "Well, Gotham isn't\ngoing to save itself.",
+  "You can call me\nBatman.",
 ];
-// Single-line pen paths on a 10 × 16 writing grid.
-const strokes: Record<string, string> = {
-  a: "M8 7Q5 3 2 9T7 10L8 6Q6 16 10 12",
-  b: "M1 13Q3 -4 4 1T2 10Q9 1 8 9T2 13",
-  c: "M8 7Q6 3 2 9T9 12",
-  d: "M8 8Q5 3 2 9T7 10L10 0Q5 17 10 12",
-  e: "M1 10Q9 9 7 6T2 8T3 14L9 12",
-  f: "M0 18Q4 -4 9 2M0 8L8 7",
-  g: "M8 7Q5 3 2 9T7 10L8 6Q7 23 1 18L10 12",
-  h: "M1 13L4 0L1 13Q9 0 8 10T10 13",
-  i: "M4 6Q1 17 7 12M5 2L5 3",
-  k: "M1 14L4 0M9 5L3 10L9 14",
-  l: "M1 11Q7 -2 4 0T2 13L6 12",
-  m: "M0 14L2 6L1 12Q7 1 5 12Q10 1 9 13",
-  n: "M1 14L2 6L1 13Q9 0 8 10T10 13",
-  o: "M7 6Q3 4 2 10T8 11T5 6",
-  p: "M0 19L3 6L2 10Q10 2 8 9T2 13",
-  r: "M1 14L3 6L2 12Q5 4 9 6",
-  s: "M9 6Q0 6 5 10T1 13",
-  t: "M6 1Q0 19 9 12M1 7L9 6",
-  u: "M3 6Q0 20 8 9L9 6L8 13",
-  v: "M2 6L4 14Q9 9 9 5",
-  w: "M1 6Q0 20 5 9Q7 19 10 6",
-  y: "M2 6Q0 20 8 9L9 6Q6 24 0 17L9 12",
-  H: "M2 1L0 14M10 0L8 14M0 8L10 6",
-  I: "M1 2L10 1M6 2L4 13M0 14L9 13",
-  V: "M1 1L3 14L11 0",
-  R: "M1 14L3 1Q15 0 3 8L10 14",
-  Y: "M0 1L5 8L11 0M5 8L3 14",
-  A: "M0 14L7 0L9 14M1 9L10 8",
-  M: "M0 14L3 1L5 10L11 0L10 14",
-  L: "M4 0L1 14L10 13",
-  W: "M1 0L2 14L6 6L8 14L13 0",
-  G: "M10 4Q7 -4 2 6T8 12L9 8L5 9",
-  B: "M1 14L3 1Q15 0 3 7Q16 9 1 14",
+
+// Upright, uneven print. Every M is a pen lift, including dots and crossbars.
+const letters: Record<string, string> = {
+  a: "M8 7Q3 3 1 9L1 12Q4 16 8 10M8 5L8.5 14",
+  b: "M1 0L1.5 14M1 9Q4 3 8 6L9 10Q8 15 2 13",
+  c: "M8 7Q5 4 2 6L1 10Q1 15 8 13",
+  d: "M9 1L8.5 14M8 7Q3 3 1 8L1.5 12Q4 16 8 12",
+  e: "M1 10L6 10Q10 8 7 6Q2 3 1 9L2 13Q4 15 8 13",
+  f: "M2 14L2 2L4 1L8 1M1 8L7 6",
+  g: "M9 7Q5 3 2 7L1 10Q3 16 8 11M8 5L9 14Q9 19 3 19",
+  h: "M1 0L2 14M2 8L5 6L8 7L9 14",
+  i: "M2 6L2.5 14M2 2L2.2 2.5",
+  k: "M1 1L1.5 14M8 5L2 10L8 14",
+  l: "M2 1L1.5 10L2 14",
+  m: "M1 14L1 5L5 9L8 5L10 13",
+  n: "M1 14L1 5L8 14L8 6",
+  o: "M6 5Q2 5 1 9L2 13Q6 16 9 11L8 7L5 5",
+  p: "M1 6L1 19M1 7Q5 4 8 7L9 10Q7 14 1 13",
+  r: "M1 5L2 14M1 9L5 6L8 6",
+  s: "M8 6Q4 4 1 7L2 9L7 10Q10 14 2 14",
+  t: "M4 2L4 11Q4 15 8 13M0 7L8 6",
+  u: "M1 5L2 12Q4 16 8 12L9 5",
+  v: "M1 5L5 14L9 5",
+  w: "M0 5L3 14L6 8L9 14L11 5",
+  y: "M1 6L5 13M9 5L5 15L2 19",
+  H: "M1 1L2 14M10 0L9 14M1 7L10 6",
+  I: "M1 1L7 0M4 1L4.5 14M1 14L7 13",
+  V: "M1 1L5 14L10 0",
+  R: "M1 14L1 1Q10 0 9 5Q8 9 2 8M4 8L10 14",
+  Y: "M1 0L5 7L10 1M5 7L6 14",
+  A: "M0 14L6 1L10 14M2 10L8 9",
+  M: "M1 14L1 1L6 10L11 0L12 14",
+  L: "M2 0L1 13L10 14",
+  W: "M0 1L4 14L7 5L10 13L13 0",
+  G: "M10 3L8 1Q3 0 1 7L2 12Q6 16 10 12L10 8L6 9",
+  B: "M1 0L1 14M1 1L5 1Q14 4 2 7Q10 6 10 12L2 14",
   "&": "M11 14Q0 4 5 1T6 6T1 13T10 7",
-  "'": "M4 0L3 4",
-  ",": "M4 13L2 17",
-  ".": "M3 13L4 14",
+  "'": "M2 0L1 4",
+  ",": "M3 13L1 17",
+  ".": "M2 13L2.2 14",
 };
-function ink(line: string) {
-  let x = 0;
-  const d = [...line]
-    .map((c) => {
-      const offset = x;
-      x += "il.,' ".includes(c) ? 5 : 10;
-      let n = 0;
-      return (strokes[c] || "").replace(/-?\d+/g, (v) =>
-        String(+v + (n++ % 2 ? 0 : offset)),
-      );
-    })
-    .join(" ");
-  return { x, d };
+function advance(c: string) {
+  if ("il.,'".includes(c)) return 6;
+  if ("MWw".includes(c)) return 15;
+  return c === " " ? 8 : 12;
 }
+function write(text: string) {
+  const lines = text.split("\n");
+  const marks = [];
+  let ms = 350;
+  for (const [row, line] of lines.entries()) {
+    let x = (260 - [...line].reduce((sum, c) => sum + advance(c), 0)) / 2;
+    const y = 61 + (row - (lines.length - 1) / 2) * 32;
+    for (const [index, c] of [...line].entries()) {
+      if (c === " ") {
+        ms += 105;
+        x += advance(c);
+        continue;
+      }
+      const seed = (index + 3) * 37 + row * 11 + c.charCodeAt(0);
+      const angle = Math.sin(seed) * 4;
+      const transform =
+        "translate(" +
+        x +
+        " " +
+        (y + Math.cos(seed) * 0.96) +
+        ") rotate(" +
+        angle +
+        " 5 8)";
+      for (const [n, stroke] of letters[c].slice(1).split("M").entries()) {
+        const duration = Math.round(
+          (stroke.length < 12 ? 60 : stroke.length < 24 ? 96 : 143) *
+            (1 + 0.14 * Math.cos(seed + n)),
+        );
+        marks.push({
+          d: "M" + stroke,
+          transform,
+          delay: ms,
+          duration,
+          weight: 0.72 + 0.35 * (0.5 + 0.5 * Math.sin(seed + n)),
+        });
+        ms += duration + 18;
+      }
+      ms += c === "," ? 185 : c === "." ? 80 : 24;
+      x += advance(c);
+    }
+    ms += 225;
+  }
+  const baseline = 61 + (lines.length - 1) * 16 + 27;
+  marks.push({
+    d: "M75 " + baseline + " q45 -6 110 -3",
+    transform: "",
+    delay: ms,
+    duration: 330,
+    weight: 1.4,
+  });
+  return { marks, hold: ms + 1120 };
+}
+const scripts = pages.map(write);
+const turn = 440;
+const total = scripts.reduce((sum, p) => sum + p.hold + turn, 0);
 export function Intro({ done, skip }: { done: () => void; skip: () => void }) {
-  const [page, set] = useState(0);
-  useEffect(() => {
-    sound("pencil");
-    const a = setTimeout(() => sound("tear"), 1430),
-      b = setTimeout(() => (page === 7 ? done() : set(page + 1)), 1800);
-    return () => {
-      clearTimeout(a);
-      clearTimeout(b);
-    };
-  }, [page]);
+  const [page, setPage] = useState(0);
+  const { marks, hold } = scripts[page];
   return (
     <div className="intro">
-      <div className="book">
-        <div className="sheet" key={page}>
+      <div className="book" style={{ animationDuration: total + "ms" }}>
+        <div
+          className="sheet"
+          key={page}
+          style={
+            { "--hold": hold + "ms", "--turn": turn + "ms" } as CSSProperties
+          }
+          onAnimationStart={(e) => {
+            if (e.animationName === "tear") sound("tear");
+          }}
+          onAnimationEnd={(e) => {
+            if (e.animationName === "tear")
+              page === pages.length - 1 ? done() : setPage(page + 1);
+          }}
+        >
           <small>0{page + 1}</small>
-          <svg viewBox={pages[page].length < 24 ? "50 0 240 80" : "0 0 340 80"}>
-            {pages[page].split("\n").map((line, i) => {
-              const { x, d } = ink(line);
-              return (
-                <path
-                  key={i}
-                  d={d}
-                  transform={
-                    "translate(" +
-                    (340 - x) / 2 +
-                    " " +
-                    (pages[page].includes("\n") ? 16 + i * 28 : 30) +
-                    ") skewX(-12)"
-                  }
-                  pathLength="1"
-                  style={{
-                    animationDelay: i * 0.56 + "s",
-                    animationDuration: pages[page].includes("\n")
-                      ? ".56s"
-                      : "1s",
-                  }}
-                />
-              );
-            })}
-            <path className="under" pathLength="1" d="M120 72 Q167 57 231 62" />
+          <svg viewBox="0 0 260 140" role="img" aria-label={pages[page]}>
+            {marks.map(({ d, transform, delay, duration, weight }, i) => (
+              <path
+                key={i}
+                d={d}
+                transform={transform}
+                pathLength="1"
+                className={i === marks.length - 1 ? "under" : ""}
+                onAnimationStart={() => sound("pencil")}
+                style={{
+                  strokeWidth: weight,
+                  animationDelay: delay + "ms",
+                  animationDuration: duration + "ms",
+                }}
+              />
+            ))}
           </svg>
         </div>
       </div>

@@ -335,29 +335,29 @@ export default function App() {
     minute: "2-digit",
   });
   const objects: [string, number, number, number, number, () => void][] = [
-    ["Desk lamp", 0, 33, 17, 47, () => lamp(!dim)],
-    ["Coffee", 82, 75, 12, 19, () => {}],
-    ["Notepad", 0, 82, 21, 18, replay],
-    ["Schematics", 94, 81, 6, 13, () => open("notes")],
+    ["Desk lamp", 10, 37, 16, 36, () => lamp(!dim)],
+    ["Coffee", 71, 68, 8, 14, () => {}],
+    ["Notepad", 8, 74, 22, 11, replay],
+    ["Schematics", 82, 76, 14, 15, () => open("notes")],
     [
       "Radio",
-      13,
-      54,
-      6,
-      21,
+      86,
+      59,
+      14,
+      16,
       () => {
         tune((freq + 1) % 3);
         sound("radio" + freq);
       },
     ],
-    ["Hidden archive", 87, 66, 13, 9, () => open("secret")],
-    ["City", 81, 0, 19, 65, () => {}],
+    ["Floppy disk", 14, 87, 10, 8, () => open("secret")],
+    ["City", 71, 8, 29, 50, () => {}],
     [
       "Keyboard",
-      22,
-      89,
-      57,
-      11,
+      29,
+      79,
+      43,
+      15,
       () => {
         sound();
         open("terminal");

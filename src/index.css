@@ -82,6 +82,13 @@ main {
   width: 100%;
   height: 100%;
 }
+main:not(.focus) .world,
+main:not(.focus) .machine {
+  left: -9.5%;
+  top: -7%;
+  width: 119%;
+  height: 115%;
+}
 .world {
   background: url(/room.webp) center/100% 100%;
   transition:
@@ -121,7 +128,7 @@ main {
   position: absolute;
   inset: 0;
   background: radial-gradient(
-    ellipse 26% 63% at 8% 59%,
+    ellipse 19% 51% at 21% 53%,
     #030407fc 15%,
     transparent
   );
@@ -129,7 +136,7 @@ main {
 }
 .ambient .rain {
   position: absolute;
-  inset: 0 0 37% 81%;
+  inset: 7% 0 40% 71%;
   background: repeating-linear-gradient(
     94deg,
     transparent 0 13px,
@@ -161,7 +168,7 @@ main {
 }
 @keyframes fly {
   from {
-    left: 82%;
+    left: 71%;
   }
   to {
     left: 100%;
@@ -179,8 +186,8 @@ main {
 }
 .steam {
   position: absolute;
-  left: 83%;
-  top: 70%;
+  left: 72%;
+  top: 64%;
   font-size: 5vw;
   filter: blur(5px);
   animation: steam 3s forwards;
@@ -193,15 +200,15 @@ main {
 }
 output {
   position: absolute;
-  left: 1%;
-  top: 60%;
+  right: 10%;
+  top: 57%;
   width: 15%;
   background: black;
   color: #ff5743;
 }
 .dials {
   position: absolute;
-  inset: 76% 36% 16% 39.2%;
+  inset: 69% 41% 25.7% 42.6%;
 }
 .dials button {
   width: 16%;
@@ -239,7 +246,7 @@ output {
 }
 .glass {
   position: absolute;
-  inset: 8.2% 23.6% 29.7% 23.3%;
+  inset: 23.3% 33.35% 34.9% 32.2%;
   background: #070707;
   overflow: clip;
   container-type: size;
@@ -746,7 +753,7 @@ pre {
     left: 40%;
   }
 }
-.still * {
+.still:not(.opening) * {
   transition: none !important;
   animation: none !important;
 }
@@ -858,7 +865,7 @@ h2 {
   width: max(100vw, 174vh);
   aspect-ratio: 850/478;
   background: url(/paper.webp) center/cover;
-  animation: drift 14.4s linear forwards;
+  animation: drift linear forwards;
   container-type: inline-size;
 }
 @keyframes drift {
@@ -878,7 +885,7 @@ h2 {
   color: #271609;
   transform: rotate(-12deg);
   transform-origin: 50% 45%;
-  animation: tear 1.8s both;
+  animation: tear var(--turn) var(--hold) both;
 }
 .sheet small {
   position: absolute;
@@ -889,7 +896,7 @@ h2 {
 }
 .sheet svg {
   position: absolute;
-  top: 32%;
+  top: 23%;
   width: 89%;
   left: 5%;
   height: auto;
@@ -901,11 +908,9 @@ h2 {
 }
 .sheet path {
   stroke-dasharray: 1;
-  animation: ink linear both;
+  animation: ink cubic-bezier(0.31, 0.17, 0.55, 0.87) both;
 }
 .sheet .under {
-  animation-delay: 1s;
-  animation-duration: 0.3s;
   stroke: #8d0907;
   stroke-width: 1.6;
 }
@@ -918,11 +923,10 @@ h2 {
   }
 }
 @keyframes tear {
-  0%,
-  79% {
+  0% {
     transform: rotate(-12deg);
   }
-  90% {
+  38% {
     transform: translate(3%, 5%) rotate(-8deg) rotateX(-29deg);
   }
   100% {
@@ -957,14 +961,13 @@ h2 {
     100% 100%,
     0 100%
   );
-  animation: curl 1.8s both;
+  animation: curl var(--turn) var(--hold) both;
 }
 @keyframes curl {
-  0%,
-  78% {
+  0% {
     opacity: 0;
   }
-  86%,
+  32%,
   100% {
     opacity: 1;
     border-bottom-right-radius: 40%;
@@ -990,8 +993,8 @@ h2 {
 @media (max-aspect-ratio: 4/3) {
   main:not(.focus) .world,
   main:not(.focus) .machine {
-    left: -26%;
-    width: 152%;
+    left: -32%;
+    width: 164%;
   }
   .book {
     width: 165vw;
@@ -1058,9 +1061,6 @@ h2 {
   }
 }
 @media (max-width: 760px) and (orientation: portrait) {
-  .glass {
-    inset: 8.5% 23.6% 29.7%;
-  }
   .glass.curve {
     border-radius: 6%;
   }
@@ -1227,4 +1227,44 @@ noscript {
   display: block;
   padding: 3em;
   line-height: 1.6;
+}
+
+@media (orientation: portrait) {
+  main:not(.focus) .world,
+  main:not(.focus) .machine {
+    left: -60%;
+    width: 220%;
+    top: -16%;
+    height: 155%;
+  }
+}
+@container (max-height:450px) {
+  .icons button:nth-child(n + 5) {
+    display: none;
+  }
+  .osline {
+    top: 1.5%;
+  }
+  header {
+    height: 27px;
+  }
+  .welcome p {
+    margin: 4cqh 0 6cqh;
+  }
+  .welcome button {
+    padding: 2cqh 2cqw;
+  }
+}
+@container (max-width:510px) and (orientation:landscape) {
+  .icons button {
+    font-size: 13px;
+  }
+  .welcome button {
+    padding: 2cqh 1cqw;
+  }
+  .window:not(#start) {
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+  }
 }
