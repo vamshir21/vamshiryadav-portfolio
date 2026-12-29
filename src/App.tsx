@@ -98,7 +98,7 @@ export default function App() {
     }),
   }));
   const [phase, stage] = useState(
-    !first && !read("visited", false) && s.motion ? "intro" : "desk",
+    (!first || first === "start") && s.motion ? "intro" : "desk",
   );
   const [wins, set] = useState<Win[]>(
     first
@@ -201,7 +201,6 @@ export default function App() {
     timer.current = window.setTimeout(() => effect(""), 3200);
   }
   function skip() {
-    save("visited", true);
     stage("desk");
   }
   function replay() {
@@ -210,6 +209,14 @@ export default function App() {
     show("");
     stage("intro");
   }
+  useEffect(() => {
+    if (!s.motion || phase !== "desk" || (top && top !== "start")) return;
+    function resume() {
+      if (!document.hidden) replay();
+    }
+    document.addEventListener("visibilitychange", resume);
+    return () => document.removeEventListener("visibilitychange", resume);
+  }, [phase, top, s.motion]);
   useEffect(() => {
     save(defaults.focus ? "vry.small" : "vry.settings", s);
     mix(s);

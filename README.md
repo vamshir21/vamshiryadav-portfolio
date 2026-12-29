@@ -17,7 +17,7 @@ For a production build and browser checks, install Chromium with `npx playwright
 
 ## Navigation
 
-- Use **Skip intro** or Escape to go straight to the desktop. On desktop the introduction runs once per browser unless replayed. Direct routes and reduced motion bypass it.
+- Use **Skip intro** or Escape to go straight to the desktop. The notebook replays when you reload the homepage or return to its tab on desktop or mobile. Open apps keep their place. Direct routes and reduced motion bypass it.
 - Open **VRY** for every app. The corners icon toggles room and focus views. Escape closes menus or leaves focus mode. Drag a window title or its lower right corner. On mobile, swipe down on a title to minimise and use the stacked layers icon to switch apps.
 - Sound starts after a user gesture. Volume, motion, display and graphics settings are local to this browser. Small and large screens use separate preferences. Clear site storage to reset discovery progress.
 - The terminal is a local command simulator. Type `help` to list commands, Tab to complete and arrow keys to recall history. The system monitor uses animation frames, viewport dimensions and navigation timing.

@@ -73,7 +73,15 @@ try {
       await p.keyboard.press("Tab");
       await p.keyboard.press("Enter");
       await p.getByText(/001 CineTrack/).waitFor();
+      await p.evaluate(() => localStorage.setItem("visited", "true"));
       await p.goto(url);
+      await visible(".sheet");
+      await click(".skip-note");
+      await visible("#start.active");
+      await p.reload();
+      await visible(".sheet");
+      await p.emulateMedia({ reducedMotion: "reduce" });
+      await p.reload();
       await visible("#start.active");
       assert.equal(await p.locator("div.intro").count(), 0);
       await p.close();
