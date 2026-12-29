@@ -59,7 +59,7 @@ function voice(
   }
 }
 export function mix(s: Settings, activate = false) {
-  if (!ctx && activate && window.AudioContext) {
+  if ((!ctx || ctx.state === "closed") && activate && window.AudioContext) {
     ctx = new AudioContext();
     master = ctx.createGain();
     master.gain.value = 0;
@@ -76,22 +76,23 @@ export function mix(s: Settings, activate = false) {
     voice(56, 0.04, 0, 0.2, weather);
   }
   if (!ctx) return;
-  if (activate && ctx.state === "suspended") void ctx.resume();
+  if (activate && ctx.state !== "running") void ctx.resume().catch(() => {});
   for (const [node, v] of [
     [master, s.muted ? 0 : s.volume],
     [effects, s.ui],
     [weather, s.ambient ? s.rain : 0],
   ] as const)
     node.gain.setTargetAtTime(v / 100, ctx.currentTime, 0.05);
+  return ctx;
 }
-// One short sequence per listening session, using the same mix as the rain.
+// Use the master volume for speech, independent of the rain slider.
 export function startDispatch() {
   if (!ctx) return;
   const controller = new AbortController();
   const calls: AudioBufferSourceNode[] = [];
   const radio = ctx.createGain();
-  radio.gain.value = 1.65;
-  radio.connect(weather);
+  radio.gain.value = 1.2;
+  radio.connect(master);
   fetch("/dispatch.mp3", { signal: controller.signal })
     .then((response) => response.arrayBuffer())
     .then((bytes) => ctx.decodeAudioData(bytes))
@@ -99,7 +100,7 @@ export function startDispatch() {
       if (controller.signal.aborted) return;
       // [delay, offset in recording, length] in seconds
       for (const [delay, offset, length] of [
-        [1, 0.2, 5],
+        [0.25, 0.2, 5],
         [14, 6.2, 5],
         [33, 14, 3.6],
       ]) {

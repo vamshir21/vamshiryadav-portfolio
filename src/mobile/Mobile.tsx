@@ -115,19 +115,35 @@ export default function Mobile() {
     intro = screen === "intro",
     desktop = !room && !intro;
   const active = isApp(screen) ? screen : null;
-  const muted = s.muted || s.volume === 0;
+  const [context, setContext] = useState<AudioContext>();
   const [audioReady, setAudioReady] = useState(false);
-  function unlockAudio() {
-    mix(s, true);
-    setAudioReady(true);
+  const muted = s.muted || s.volume === 0 || !audioReady;
+  function unlockAudio(settings: Settings) {
+    // Request playback during a trusted tap, including after an interruption.
+    const session = (navigator as Navigator & { audioSession?: { type: string } }).audioSession;
+    if (session) {
+      try {
+        session.type = "playback";
+      } catch {
+        // Some embedded browsers only permit the default audio session.
+      }
+    }
+    setContext(mix(settings, true));
   }
-  const listen = audioReady && !muted && s.ambient && s.rain > 0;
+  useEffect(() => {
+    if (!context) return;
+    const sync = () => setAudioReady(context.state === "running");
+    sync();
+    context.addEventListener("statechange", sync);
+    return () => context.removeEventListener("statechange", sync);
+  }, [context]);
+  const listen = !muted && s.ambient;
   useEffect(() => {
     if (listen) return startDispatch();
   }, [listen]);
 
   function change(p: Partial<Settings>) {
-    if (p.muted === false) unlockAudio();
+    if (p.muted === false) unlockAudio({ ...s, ...p });
     update((values) => ({ ...values, ...p }));
   }
   function egg(key: string) {
@@ -279,12 +295,13 @@ export default function Mobile() {
         zoom ? "entering" : "",
         signal ? "night" : "",
       ].join(" ")}
-      onPointerDownCapture={() => {
-        if (!s.muted) unlockAudio();
+      onClickCapture={(event) => {
+        if (!audioReady && !s.muted && s.volume && !(event.target as Element).closest("[data-sound]"))
+          unlockAudio(s);
       }}
       onKeyDown={(e) => {
         if (!s.muted) {
-          unlockAudio();
+          if (!audioReady) unlockAudio(s);
           if (e.key.length === 1) sound();
         }
         if (e.key === "Escape") {
@@ -299,6 +316,7 @@ export default function Mobile() {
       )}
       {!desktop && (
         <button
+          data-sound
           className="phone-mute"
           aria-label={muted ? "Unmute" : "Mute"}
           onClick={audio}
@@ -477,6 +495,7 @@ export default function Mobile() {
             Apps
           </button>
           <button
+            data-sound
             title={muted ? "Unmute" : "Mute"}
             onPointerDown={() => {
               soundHeld.current = false;

@@ -28,7 +28,7 @@ try {
       await p.goto(url);
       await click("div.intro button");
       await visible("#start .welcome");
-      await p.waitForFunction(() => document.querySelector(".icons .bat-icon use")?.getBBox().width > 0);
+      await p.waitForFunction(() => document.querySelector(".icons .bat-icon path[transform]")?.getBBox().width > 0);
       assert.equal(await p.locator("main.focus").count(), 0);
       if (process.env.PREVIEWS)
         await p.screenshot({
@@ -126,6 +126,26 @@ async function checkPhones(browser, url, errors) {
         });
       }
     };
+    if (width === 390) {
+      // Measure the master mix, not just the MP3 request. Isolate the voice.
+      await p.addInitScript(() => {
+        const connect = AudioNode.prototype.connect;
+        AudioNode.prototype.connect = function (destination, ...args) {
+          if (destination instanceof AudioDestinationNode) {
+            const meter = this.context.createAnalyser();
+            connect.call(this, meter);
+            window.outputPeak = () => {
+              const samples = new Float32Array(meter.fftSize);
+              meter.getFloatTimeDomainData(samples);
+              return Math.max(...samples);
+            };
+          }
+          return connect.call(this, destination, ...args);
+        };
+        if (!localStorage["vry.phone"])
+          localStorage["vry.phone"] = JSON.stringify({ rain: 0 });
+      });
+    }
     await p.goto(url);
     if (width === 390) {
       await visible(".sheet");
@@ -148,7 +168,7 @@ async function checkPhones(browser, url, errors) {
       await tap(".skip-note");
     }
     await visible(".station");
-    await p.waitForFunction(() => document.querySelector(".entry .bat-mark use")?.getBBox().width > 0);
+    await p.waitForFunction(() => document.querySelector(".entry .bat-mark path")?.getBBox().width > 0);
     assert.equal(
       await p.locator(".rain-window canvas").count(),
       width === 390 ? 1 : 0,
@@ -159,7 +179,9 @@ async function checkPhones(browser, url, errors) {
       await tap(".phone-mute");
       assert.ok((await dispatch).ok());
       await visible('.phone-mute[aria-label="Mute"]');
+      await p.waitForFunction(() => window.outputPeak?.() > 0.02);
       await tap(".phone-mute");
+      await p.waitForFunction(() => window.outputPeak() < 0.0001);
       await tap(".desk-light");
       await visible(".station.unlit");
       await tap(".desk-light");
@@ -326,6 +348,10 @@ async function checkPhones(browser, url, errors) {
       await p.evaluate(() => localStorage.setItem("visited", "true"));
       await p.reload();
       await visible(".sheet");
+      await visible('.phone-mute[aria-label="Unmute"]');
+      await tap(".phone-mute");
+      await visible('.phone-mute[aria-label="Mute"]');
+      await p.waitForFunction(() => window.outputPeak?.() > 0.02);
       await tap(".skip-note");
       await visible(".entry");
       await p.reload();

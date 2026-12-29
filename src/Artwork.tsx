@@ -1,4 +1,5 @@
 import { memo } from "react";
+import batSvg from "./bat.svg?raw";
 import type { Id } from "./catalog";
 const paths: Partial<Record<Id, string>> = {
   cases: "M2 20V5H9L12 8H22V20ZM2 8H12",
@@ -12,11 +13,14 @@ const paths: Partial<Record<Id, string>> = {
   monitor: "M1 3H23V18H1ZM12 18V21M7 21H17M4 11H8L10 7L14 14L16 10H20",
   bin: "M3 6H21M9 3H15M5 6L6 21H18L19 6M10 9V18M14 9V18",
 };
-// Share the actual favicon outline so small UI marks never drift apart.
+// Inline the favicon geometry so mobile browsers need no external SVG fragment.
+const batPath = new DOMParser()
+  .parseFromString(batSvg, "image/svg+xml")
+  .querySelector("path")!.getAttribute("d")!;
 export function BatMark() {
   return (
     <svg className="bat-mark" viewBox="0 24 100 52" fill="currentColor" aria-hidden>
-      <use href="/bat.svg#bat" />
+      <path d={batPath} />
     </svg>
   );
 }
@@ -26,7 +30,7 @@ export function Icon({ id }: { id: Id }) {
     <svg className={id === "identity" ? "pixel bat-icon" : "pixel"} viewBox="0 0 24 24" aria-hidden>
       <path d="M14 22H23V16" fill="none" stroke="#cf001c" strokeWidth="1.3" />
       {id === "identity" ? (
-        <use href="/bat.svg#bat" transform="scale(.24)" fill="currentColor" />
+        <path d={batPath} transform="scale(.24)" fill="currentColor" />
       ) : (
         <path
           fill="none"
