@@ -28,6 +28,7 @@ try {
       await p.goto(url);
       await click("div.intro button");
       await visible("#start .welcome");
+      await p.waitForFunction(() => document.querySelector(".icons .bat-icon use")?.getBBox().width > 0);
       assert.equal(await p.locator("main.focus").count(), 0);
       if (process.env.PREVIEWS)
         await p.screenshot({
@@ -147,6 +148,7 @@ async function checkPhones(browser, url, errors) {
       await tap(".skip-note");
     }
     await visible(".station");
+    await p.waitForFunction(() => document.querySelector(".entry .bat-mark use")?.getBBox().width > 0);
     assert.equal(
       await p.locator(".rain-window canvas").count(),
       width === 390 ? 1 : 0,

@@ -1,6 +1,6 @@
 import { useState, useEffect, type CSSProperties } from "react";
 import { Rain } from "./Rain";
-import { Icon } from "../Artwork";
+import { BatMark } from "../Artwork";
 import { rainTap, sound, type Settings } from "../audio";
 
 type Props = {
@@ -93,7 +93,7 @@ export function Station({ s, enter, replay, egg, low }: Props) {
       >
         {power && (
           <>
-            <Icon id="identity" />
+            <BatMark />
             <strong>VRY OS 21.0</strong>
             <span>TAP TO ENTER</span>
           </>

@@ -1,8 +1,6 @@
 import { memo } from "react";
 import type { Id } from "./catalog";
 const paths: Partial<Record<Id, string>> = {
-  identity:
-    "M0 12L2 9L5 7L8 6L7 8L10 10L11 10V8L12 9L13 8V10H14L17 8L16 6L19 7L22 9L24 12L20 11L17 12L16 14L14 14L12 18L10 14H8L7 12L4 11Z",
   cases: "M2 20V5H9L12 8H22V20ZM2 8H12",
   resume: "M5 2H15L20 7V22H5ZM15 2V7H20M8 10H17M8 14H17M8 18H14",
   terminal: "M1 5H23V19H1ZM5 9L9 12L5 15M11 15H17",
@@ -14,17 +12,29 @@ const paths: Partial<Record<Id, string>> = {
   monitor: "M1 3H23V18H1ZM12 18V21M7 21H17M4 11H8L10 7L14 14L16 10H20",
   bin: "M3 6H21M9 3H15M5 6L6 21H18L19 6M10 9V18M14 9V18",
 };
+// Share the actual favicon outline so small UI marks never drift apart.
+export function BatMark() {
+  return (
+    <svg className="bat-mark" viewBox="0 24 100 52" fill="currentColor" aria-hidden>
+      <use href="/bat.svg#bat" />
+    </svg>
+  );
+}
+
 export function Icon({ id }: { id: Id }) {
   return (
-    <svg className="pixel" viewBox="0 0 24 24" aria-hidden>
+    <svg className={id === "identity" ? "pixel bat-icon" : "pixel"} viewBox="0 0 24 24" aria-hidden>
       <path d="M14 22H23V16" fill="none" stroke="#cf001c" strokeWidth="1.3" />
-      <path
-        fill={id === "identity" ? "currentColor" : "none"}
-        stroke="currentColor"
-        strokeWidth={id === "identity" ? 0.75 : 1.35}
-        strokeLinejoin="miter"
-        d={paths[id] || paths.resume}
-      />
+      {id === "identity" ? (
+        <use href="/bat.svg#bat" transform="scale(.24)" fill="currentColor" />
+      ) : (
+        <path
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.35"
+          d={paths[id] || paths.resume}
+        />
+      )}
     </svg>
   );
 }

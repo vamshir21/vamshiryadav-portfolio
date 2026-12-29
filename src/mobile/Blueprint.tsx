@@ -39,20 +39,20 @@ function mesh() {
   const lines = [];
   for (let panel = 0; panel < 3; panel++) {
     function point(t: number, v: number) {
+      // The central panel fans out from the hinge. Its outer rib is
+      // also the inner edge of the tip panel, so the mesh never crosses.
       const top =
         panel === 0
           ? [loft(t, 0, 53, 91), loft(t, 0, 1, -39)]
-          : [loft(t, 91, 127, 190), loft(t, -39, -51, -46)];
+          : panel === 1
+            ? [91, -39]
+            : [loft(t, 91, 137, 190), loft(t, -39, -51, -46)];
       const lower =
         panel === 0
-          ? [loft(t, 0, 13, 86), loft(t, 81, 12, 55)]
+          ? [loft(t, 0, 21, 86), loft(t, 81, 12, 55)]
           : panel === 1
-            ? [loft(t, 86, 94, 151), loft(t, 55, -6, 29)]
-            : [loft(t, 151, 146, 190), loft(t, 29, -30, -46)];
-      if (panel === 2) {
-        top[0] = 91;
-        top[1] = -39;
-      }
+            ? [loft(t, 86, 101, 151), loft(t, 55, -3, 29)]
+            : [loft(t, 151, 144, 190), loft(t, 29, -19, -46)];
       return [top[0] * (1 - v) + lower[0] * v, top[1] * (1 - v) + lower[1] * v]
         .map((n) => n.toFixed(1))
         .join(",");
@@ -68,7 +68,7 @@ function mesh() {
           <path
             key={lines.length}
             d={d}
-            strokeWidth={j === 0 || j === 11 ? 1.15 : 0.43}
+            strokeWidth={j === 0 || j === 11 ? 1.4 : 0.48}
           />,
         );
       }
@@ -97,7 +97,7 @@ export const Emblem = memo(function Emblem() {
           <rect x="176" y="-64" width="4" height="4" />
           <rect x="176" y="63" width="4" height="4" />
           {ribs}
-          <path d="M0 4Q57 4 93 -36Q123 -46 182 -45M91 -39Q103 12 86 55M91 -39Q104 -10 151 29" />
+          <path d="M0 5Q53 6 93 -34Q137 -47 182 -45M95 -37L90 44M91 -34L145 27M0 74Q23 9 85 50Q101 -6 147 24Q142 -19 183 -44" />
           <circle cx="91" cy="-39" r="7" strokeWidth="1.5" />
           <circle cx="91" cy="-39" r="3" />
         </g>
