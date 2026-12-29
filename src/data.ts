@@ -1,10 +1,10 @@
 export const SITE = {
   name: "Vamshi R Yadav",
   short: "Vamshi",
-  role: "AI/ML Engineer",
+  role: "Software Engineer",
   tagline: "NLP · Production AI · End-to-end systems",
-  location: "Mysore, Karnataka, India",
-  education: "B.E. in AI & ML, Expected 2026",
+  location: "Mysuru, Karnataka, India",
+  education: "B.E. in AI & ML",
   school: "Mysore University School of Engineering",
   cgpa: "8.0 / 10.0",
   coursework:
@@ -18,18 +18,6 @@ export const SITE = {
   linkedin: "https://linkedin.com/in/Vamshi-Yadav-r",
   github: "https://github.com/vamshir21",
   resume: "/resume/Vamshi_R_Yadav_Resume.pdf",
-};
-
-export const HERO = {
-  kicker: "AI/ML Engineer · NLP · Production AI",
-  title: "Vamshi R Yadav",
-  aside: "You can call me Batman.",
-  body: "I design intelligent systems that survive the jump from notebook to production — legal documents, misinformation, long-form notes, the messy stuff. Research is the start. Deployment is the point.",
-};
-
-export const ABOUT = {
-  p1: "I am pursuing a Bachelor of Engineering in Artificial Intelligence and Machine Learning at Mysore University School of Engineering. I enjoy designing systems that automate hard, high-stakes reading: extracting risk from legal language, scoring the credibility of news, compressing fifty-page notes into something a human can actually use.",
-  p2: "The work I care about sits at the intersection of NLP, transformers, and cloud deployment. I like rooms where technical communication is treated as part of the engineering, not a leftover. Reliability first. Clarity second. Then we catch villains.",
 };
 
 export const SKILLS = [
@@ -58,7 +46,13 @@ export const SKILLS = [
   },
   {
     name: "Tools",
-    items: ["Git", "GitHub", "REST APIs", "Web Scraping", "PDF / Document Processing"],
+    items: [
+      "Git",
+      "GitHub",
+      "REST APIs",
+      "Web Scraping",
+      "PDF / Document Processing",
+    ],
   },
   {
     name: "How I work",
@@ -78,7 +72,8 @@ export const PROJECTS = [
     subtitle: "Personal control plane for an Ubuntu PC",
     problem:
       "A desktop is a cockpit with no dashboard. Brightness, audio, Wi-Fi, power — all buried in different menus, useless from across the room.",
-    built: "A tablet-first React console talking to a FastAPI service on the PC: gauges, media, NetworkManager, Bluetooth, and power actions over the LAN.",
+    built:
+      "A tablet-first React console talking to a FastAPI service on the PC: gauges, media, NetworkManager, Bluetooth, and power actions over the LAN.",
     outcome:
       "A 1024×600 touch UI that reads system state and issues Linux commands — monitoring and control as one systems project.",
     stack: ["React", "FastAPI", "Linux", "systemd"],
@@ -90,7 +85,8 @@ export const PROJECTS = [
     subtitle: "AI Chrome extension",
     problem:
       "People accept thousand-word agreements without seeing the clauses that actually matter — privacy, liability, lock-in.",
-    built: "A production Chrome extension that extracts and analyzes terms in real time, backed by a FastAPI service with sub-2-second responses.",
+    built:
+      "A production Chrome extension that extracts and analyzes terms in real time, backed by a FastAPI service with sub-2-second responses.",
     outcome:
       "Structured summaries, risk tags for data privacy and liability, and sectioned output you can actually read.",
     stack: ["Chrome APIs", "FastAPI", "BART", "NLP"],
@@ -102,7 +98,8 @@ export const PROJECTS = [
     subtitle: "Fake news detection & credibility scoring",
     problem:
       "Readers need a way to interrogate a story — not a vibe check, a score they can inspect.",
-    built: "A multi-modal verification system: article analysis, web scraping, reverse image checks, and sentiment, served through Flask in the cloud.",
+    built:
+      "A multi-modal verification system: article analysis, web scraping, reverse image checks, and sentiment, served through Flask.",
     outcome:
       "85%+ accuracy with credibility scoring, real-time processing, and feedback-based retraining as patterns shift.",
     stack: ["Python", "NLP", "ML", "Flask", "Cloud"],
@@ -114,11 +111,12 @@ export const PROJECTS = [
     subtitle: "Long documents, short signal",
     problem:
       "Students drown in academic PDFs and lecture notes. The information is there. The time is not.",
-    built: "Robust PDF/DOCX extraction and cleaning, then BART/T5 summarization into structured notes.",
+    built:
+      "Robust PDF/DOCX extraction and cleaning, then BART/T5 summarization into structured notes.",
     outcome:
       "Readable output with ~60% better scanability; 50+ page documents summarized in under 10 seconds.",
     stack: ["Python", "NLP", "BART", "T5", "Transformers"],
-    href: "https://github.com/vamshir21/study-notes-summarizer",
+    href: "https://github.com/vamshir21/Smart-Study-Notes-Summarizer",
   },
   {
     year: "2024",
@@ -126,7 +124,8 @@ export const PROJECTS = [
     subtitle: "Vision for the field",
     problem:
       "Farmers rarely get an immediate, accurate read on chilli plant disease — delay becomes crop loss.",
-    built: "A Flask app where a photo becomes a prediction plus treatment guidance, using classical CV and ML.",
+    built:
+      "A Flask app where a photo becomes a prediction plus treatment guidance, using classical CV and ML.",
     outcome:
       "Real-time inference in the browser, with preventive measures attached to each class.",
     stack: ["Python", "Flask", "OpenCV", "Scikit-learn"],

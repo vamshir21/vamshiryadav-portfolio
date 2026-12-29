@@ -1,21 +1,40 @@
-# vamshiryadav.in
+# VRY OS 21.0
 
-Cinematic personal site for Vamshi R Yadav — AI/ML engineer.
+Vamshi R Yadav’s portfolio is a React and TypeScript workstation. Vite builds the site. The desktop, apps and notebook use DOM and SVG. A lazy Three.js scene projects the room lighting onto a modelled monitor, dials and individual keys. Low graphics and browsers without WebGL use the same artwork with HTML controls. The room is designed for a seated viewpoint. The paper curl is a CSS animation.
 
-## Run
+## Local development
 
-```bash
-npm install
-npm run dev
-```
+Use Node 22.12 or newer, or Node 20.19+ on the 20.x line. No credentials, backend or environment variables are required.
 
-## Build
-
-```bash
+```sh
+npm ci
+npm run dev -- --host 127.0.0.1
 npm run build
-npm run preview
+npm run preview -- --host 127.0.0.1
 ```
 
-Deploy the `dist` folder (Vercel, Netlify, or any static host). SPA rewrites are in `vercel.json`.
+For a production build and browser checks, install Chromium with `npx playwright install chromium` and run `npm test`. With an existing Google Chrome installation, use `CHROME_CHANNEL=chrome npm test`. The test starts and closes its own loopback preview server.
 
-Not affiliated with DC or Warner Bros.
+## Navigation
+
+- Use **Skip intro** or Escape to go straight to the desktop. The introduction runs once per browser unless replayed. Direct routes and reduced motion bypass it.
+- Open **VRY** for every app. The corners icon toggles room and focus views. Escape closes menus or leaves focus mode. Drag a window title or its lower right corner. On mobile, swipe down on a title to minimise and use the stacked layers icon to switch apps.
+- Sound starts after a user gesture. Volume, motion, display and graphics settings are local to this browser. Small and large screens use separate preferences. Clear site storage to reset discovery progress.
+- The terminal is a local command simulator. Type `help` to list commands, Tab to complete and arrow keys to recall history. The system monitor uses animation frames, viewport dimensions and navigation timing.
+
+## Content and configuration
+
+- Edit `src/data.ts` for profile links, the résumé path, original portfolio records and full blog posts. Replace the PDF in `public/resume` when updating the résumé.
+- Edit `src/catalog.ts` for the ten case studies, project slugs, stack and app names. Invoice QC links to the public profile README. No standalone public repository was confirmed for it. Project outcomes come from existing portfolio material.
+- `src/App.tsx` manages windows, routes and room interactions. `src/Apps.tsx` implements the portfolio apps. `src/audio.ts` defines preferences and synthesises audio. `src/Artwork.tsx` draws the wing and desktop icons. `src/Intro.tsx` contains the pen paths.
+- `vite.config.ts` writes static HTML for the home page, individual blog posts and project routes. Keep the published origin in that file and `index.html` aligned if the domain changes.
+
+## Preview deployment
+
+Build with `npm ci && npm run build`. Serve `dist/` at the site root with static files taking priority and an SPA fallback to `/index.html`. Vercel configuration is checked in. Use a preview branch for testing. Verify direct visits to `/blog/backend-for-aiml`, `/projects/batdesk`, `/resume` and `/contact` before promoting a build.
+
+## Credits
+
+The notebook and workstation WebP textures are AI-assisted edits of the supplied reference images. The wing mesh, glyph paths, interface icons and Web Audio effects are generated locally. The original PDF and writing belong to Vamshi R Yadav. Project screenshots come from [CineTrack](https://github.com/vamshir21/CineTrack/blob/main/docs/screenshots/library_stats.jpg) and [LeanBoard](https://github.com/vamshir21/project-tracker/blob/main/images/img2.png). Project descriptions also draw on the [GitHub profile](https://github.com/vamshir21/vamshir21) and linked project repositories.
+
+Fontsource supplies Anton, IBM Plex Mono, Space Grotesk, VT323 and Caveat under the SIL Open Font License. Lucide supplies control icons under the ISC license. Three.js is MIT licensed. PDF.js is Apache-2.0 licensed.
