@@ -116,3 +116,8 @@ export function sound(kind = "click") {
     effects,
   );
 }
+export function pauseAudio(paused: boolean) {
+  if (!ctx) return;
+  if (paused) void ctx.suspend();
+  else void ctx.resume().catch(() => {});
+}

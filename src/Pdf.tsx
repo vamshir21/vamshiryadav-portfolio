@@ -3,7 +3,14 @@ import { getDocument, GlobalWorkerOptions } from "pdfjs-dist";
 import worker from "pdfjs-dist/build/pdf.worker.min.mjs?url";
 import { SITE } from "./data";
 GlobalWorkerOptions.workerSrc = worker;
-export default function Pdf() {
+export default function Pdf({ mobile = false }: { mobile?: boolean }) {
+  const pinch = useRef(0);
+  const distance = (touches: React.TouchList) =>
+    Math.hypot(
+      touches[0].clientX - touches[1].clientX,
+      touches[0].clientY - touches[1].clientY,
+    );
+
   const ref = useRef<HTMLDivElement>(null),
     [scale, set] = useState(100),
     [error, fail] = useState(false);
@@ -60,7 +67,26 @@ export default function Pdf() {
         </a>
       </div>
       {error && "Use Open to view the original PDF."}
-      <div style={{ overflow: "auto" }}>
+      <div
+        style={{
+          overflow: "auto",
+          touchAction: mobile ? "pan-x pan-y" : undefined,
+        }}
+        onTouchStart={(e) => {
+          if (mobile && e.touches.length === 2)
+            pinch.current = distance(e.touches) / scale;
+        }}
+        onTouchMove={(e) => {
+          if (pinch.current && e.touches.length === 2)
+            set(
+              Math.max(
+                50,
+                Math.min(250, Math.round(distance(e.touches) / pinch.current)),
+              ),
+            );
+        }}
+        onTouchEnd={() => (pinch.current = 0)}
+      >
         <div className="pages" style={{ width: scale + "%" }} ref={ref} />
       </div>
     </>

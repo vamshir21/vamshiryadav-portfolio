@@ -38,3 +38,13 @@ Build with `npm ci && npm run build`. Serve `dist/` at the site root with static
 The notebook and workstation WebP textures are AI-assisted edits of the supplied reference images. The wing mesh, glyph paths, interface icons and Web Audio effects are generated locally. The original PDF and writing belong to Vamshi R Yadav. Project screenshots come from [CineTrack](https://github.com/vamshir21/CineTrack/blob/main/docs/screenshots/library_stats.jpg) and [LeanBoard](https://github.com/vamshir21/project-tracker/blob/main/images/img2.png). Project descriptions also draw on the [GitHub profile](https://github.com/vamshir21/vamshir21) and linked project repositories.
 
 Fontsource supplies Anton, IBM Plex Mono, Space Grotesk, VT323 and Caveat under the SIL Open Font License. Lucide supplies control icons under the ISC license. Three.js is MIT licensed. PDF.js is Apache-2.0 licensed.
+
+## Mobile workstation
+
+Phones and small tablets load the interface in `src/mobile` instead of the desktop window manager. The mobile entry point shares the notebook pen paths and timing, portfolio apps, audio engine, PDF viewer and content catalogue. The portrait artwork is generated from the supplied references and stored as compressed WebP. Lighting is baked into the room with live CSS perspective layers, weather, a working CRT and HTML controls. The phone does not load desktop Three.js assets.
+
+- Tap or swipe up on the notebook to advance. Skip opens the room. Tap the CRT to enter, or use a direct project or article URL.
+- **Home** restores the greeting. **Apps** lists running tasks and all apps. Minimise retains state. Closing an app clears its session. Long-press the blueprint for system options.
+- Tap **Sound** to toggle audio. Hold it for the volume settings. Phones default to muted and save their own preferences under `vry.phone`. The discovery log and intro completion are shared.
+- Swipe through the CineTrack and LeanBoard galleries. Additional screenshots are from [CineTrack](https://github.com/vamshir21/CineTrack/blob/main/docs/screenshots/hero_home.jpg) and [LeanBoard](https://github.com/vamshir21/project-tracker/blob/main/images/img1.png). Pinch inside the résumé to change magnification.
+- Run `npm test` for three desktop and eight mobile viewport checks. Set `PREVIEWS` to an existing directory to collect screenshots. Set `PHONES_ONLY=1` to skip desktop checks. Chromium emulation exercises gestures and a shortened visual area for keyboard input. Verify the physical keyboard, browser chrome and safe-area insets on target devices before release.

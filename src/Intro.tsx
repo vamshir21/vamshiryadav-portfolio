@@ -1,4 +1,4 @@
-import { useState, type CSSProperties } from "react";
+import { useState, useRef, type CSSProperties } from "react";
 import { sound } from "./audio";
 
 const pages = [
@@ -112,28 +112,60 @@ function write(text: string) {
 const scripts = pages.map(write);
 const turn = 440;
 const total = scripts.reduce((sum, p) => sum + p.hold + turn, 0);
-export function Intro({ done, skip }: { done: () => void; skip: () => void }) {
+export function Intro({
+  done,
+  skip,
+  mobile = false,
+}: {
+  done: () => void;
+  skip: () => void;
+  mobile?: boolean;
+}) {
+  const startY = useRef<number | null>(null);
+  const [tearing, tear] = useState(false);
+  function next() {
+    if (!mobile || tearing) return;
+    tear(true);
+  }
   const [page, setPage] = useState(0);
   const { marks, hold } = scripts[page];
   return (
     <div className="intro">
-      <div className="book" style={{ animationDuration: total + "ms" }}>
+      <div
+        className="book"
+        onPointerDown={(e) => {
+          startY.current = e.clientY;
+        }}
+        onPointerUp={(e) => {
+          if (startY.current !== null && e.clientY - startY.current < 15)
+            next();
+          startY.current = null;
+        }}
+        style={{ animationDuration: total + "ms" }}
+      >
         <div
-          className="sheet"
+          className={tearing ? "sheet tearing" : "sheet"}
           key={page}
           style={
             { "--hold": hold + "ms", "--turn": turn + "ms" } as CSSProperties
           }
           onAnimationStart={(e) => {
-            if (e.animationName === "tear") sound("tear");
+            if (e.animationName === "tear" || e.animationName === "rip")
+              sound("tear");
           }}
           onAnimationEnd={(e) => {
-            if (e.animationName === "tear")
+            if (e.animationName === "tear" || e.animationName === "rip") {
+              tear(false);
               page === pages.length - 1 ? done() : setPage(page + 1);
+            }
           }}
         >
           <small>0{page + 1}</small>
-          <svg viewBox="0 0 260 140" role="img" aria-label={pages[page]}>
+          <svg
+            viewBox={mobile && page === 0 ? "38 0 184 140" : "0 0 260 140"}
+            role="img"
+            aria-label={pages[page]}
+          >
             {marks.map(({ d, transform, delay, duration, weight }, i) => (
               <path
                 key={i}
@@ -152,7 +184,24 @@ export function Intro({ done, skip }: { done: () => void; skip: () => void }) {
           </svg>
         </div>
       </div>
-      <button onClick={skip}>Skip intro　→</button>
+      {mobile && (
+        <button className="advance" onClick={next}>
+          Next page
+        </button>
+      )}
+      <button
+        className="skip-note"
+        onPointerUp={
+          mobile
+            ? (e) => {
+                if (e.pointerType === "touch") skip();
+              }
+            : undefined
+        }
+        onClick={skip}
+      >
+        Skip intro　→
+      </button>
     </div>
   );
 }

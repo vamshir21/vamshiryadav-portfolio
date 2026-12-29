@@ -5,6 +5,7 @@ import { defaults, type Settings } from "./audio";
 import { Icon } from "./Artwork";
 const PDF = lazy(() => import("./Pdf"));
 export type Tools = {
+  mobile?: boolean;
   open: (id: Id, path?: string) => void;
   close: () => void;
   settings: Settings;
@@ -108,13 +109,33 @@ export function AppBody({ id, t }: { id: Id; t: Tools }) {
               </a>{" "}
               · <a href={project.path}>Permalink</a>
             </p>
-            {"image" in project && (
-              <img
-                width="100%"
-                src={project.image}
-                alt={project.title + " interface"}
-              />
-            )}
+            {"image" in project &&
+              (t.mobile ? (
+                <div
+                  className="gallery"
+                  aria-label={project.title + " screenshots"}
+                >
+                  {[
+                    project.image,
+                    project.number === "001" ? "/cine.webp" : "/lean.webp",
+                  ].map((src, i) => (
+                    <a key={src} href={src} {...external}>
+                      <img
+                        loading="lazy"
+                        src={src}
+                        alt={project.title + " screenshot " + (i + 1)}
+                      />
+                      {i + 1} / 2 · Open image ↗
+                    </a>
+                  ))}
+                </div>
+              ) : (
+                <img
+                  width="100%"
+                  src={project.image}
+                  alt={project.title + " interface"}
+                />
+              ))}
           </>
         );
       const list = cases.filter(
@@ -345,26 +366,28 @@ export function AppBody({ id, t }: { id: Id; t: Tools }) {
               "motion",
               "focus",
             ] as const
-          ).map((k, i) => (
-            <label key={k}>
-              {
-                [
-                  "Mute",
-                  "Ambient effects",
-                  "Scanlines",
-                  "Glass curvature",
-                  "Camera movement",
-                  "Motion",
-                  "Focus mode",
-                ][i]
-              }
-              <input
-                type="checkbox"
-                checked={s[k]}
-                onChange={() => change({ [k]: !s[k] })}
-              />
-            </label>
-          ))}
+          ).map((k, i) =>
+            t.mobile && k === "focus" ? null : (
+              <label key={k}>
+                {
+                  [
+                    "Mute",
+                    "Ambient effects",
+                    "Scanlines",
+                    "Glass curvature",
+                    "Camera movement",
+                    "Motion",
+                    "Focus mode",
+                  ][i]
+                }
+                <input
+                  type="checkbox"
+                  checked={s[k]}
+                  onChange={() => change({ [k]: !s[k] })}
+                />
+              </label>
+            ),
+          )}
           <label>
             Graphics
             <select
@@ -385,7 +408,7 @@ export function AppBody({ id, t }: { id: Id; t: Tools }) {
     case "resume":
       return (
         <Suspense fallback={<a href={SITE.resume}>Open PDF</a>}>
-          <PDF />
+          <PDF mobile={t.mobile} />
         </Suspense>
       );
     case "monitor":
@@ -538,9 +561,9 @@ function Terminal({ t }: { t: Tools }) {
   const items = Object.keys(files)
     .filter((f) => f.startsWith(base))
     .map((f) => f.slice(base.length).split("/")[0]);
-  function run() {
-    const [key, arg = ""] = cmd.trim().split(/\s+/);
-    history.current.push(cmd);
+  function run(command = cmd) {
+    const [key, arg = ""] = command.trim().split(/\s+/);
+    history.current.push(command);
     cursor.current = history.current.length;
     type("");
     let out = Object.hasOwn(commands, key)
@@ -596,11 +619,28 @@ function Terminal({ t }: { t: Tools }) {
           )[key] || "Signal received.";
         break;
     }
-    write([...lines, dir + " $ " + cmd, out]);
+    write([...lines, dir + " $ " + command, out]);
   }
   return (
     <div className="terminal" onClick={() => field.current?.focus()}>
       <pre>{lines.join("\n")}</pre>
+      {t.mobile && (
+        <div className="suggestions">
+          {[
+            "help",
+            "projects",
+            "skills",
+            "about",
+            "contact",
+            "history",
+            "clear",
+          ].map((command) => (
+            <button key={command} onClick={() => run(command)}>
+              {command}
+            </button>
+          ))}
+        </div>
+      )}
       <form
         onSubmit={(e) => {
           e.preventDefault();
@@ -610,6 +650,10 @@ function Terminal({ t }: { t: Tools }) {
         {dir} ${" "}
         <input
           aria-label="Command"
+          autoCapitalize="none"
+          spellCheck={false}
+          autoCorrect="off"
+          enterKeyHint="send"
           autoFocus
           autoComplete="off"
           ref={field}
