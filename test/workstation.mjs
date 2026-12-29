@@ -147,7 +147,17 @@ async function checkPhones(browser, url, errors) {
       await tap(".skip-note");
     }
     await visible(".station");
+    assert.equal(
+      await p.locator(".rain-window canvas").count(),
+      width === 390 ? 1 : 0,
+    );
+    assert.ok(!assets.some((url) => url.endsWith("/dispatch.mp3")));
     if (width === 390) {
+      const dispatch = p.waitForResponse("**/dispatch.mp3");
+      await tap(".phone-mute");
+      assert.ok((await dispatch).ok());
+      await visible('.phone-mute[aria-label="Mute"]');
+      await tap(".phone-mute");
       await tap(".desk-light");
       await visible(".station.unlit");
       await tap(".desk-light");
@@ -234,6 +244,8 @@ async function checkPhones(browser, url, errors) {
           () => parseFloat(document.querySelector(".pages").style.width) > 125,
         );
       }
+      // Let Chrome finish the pinch gesture before sending a new touch.
+      if (width === 390) await p.waitForTimeout(450);
       await tap("#resume [title=Close]");
       await tap(".app-grid button:nth-child(5)");
       await visible(".terminal input");
@@ -278,6 +290,11 @@ async function checkPhones(browser, url, errors) {
     // The whole settings panel can fit in portrait. Use the shorter viewport to test scroll retention.
     await p.waitForFunction(() => innerWidth > innerHeight);
     const panel = p.locator("#settings .body");
+    if (width < 600)
+      await p.waitForFunction(() => {
+        const el = document.querySelector("#settings .body");
+        return el.clientHeight > 0 && el.scrollHeight > el.clientHeight;
+      });
     const offset = await panel.evaluate((el) => {
       el.scrollTop = 100;
       return el.scrollTop;

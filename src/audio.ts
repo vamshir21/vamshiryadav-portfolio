@@ -84,6 +84,47 @@ export function mix(s: Settings, activate = false) {
   ] as const)
     node.gain.setTargetAtTime(v / 100, ctx.currentTime, 0.05);
 }
+// One short sequence per listening session, using the same mix as the rain.
+export function startDispatch() {
+  if (!ctx) return;
+  const controller = new AbortController();
+  const calls: AudioBufferSourceNode[] = [];
+  const radio = ctx.createGain();
+  radio.gain.value = 1.65;
+  radio.connect(weather);
+  fetch("/dispatch.mp3", { signal: controller.signal })
+    .then((response) => response.arrayBuffer())
+    .then((bytes) => ctx.decodeAudioData(bytes))
+    .then((buffer) => {
+      if (controller.signal.aborted) return;
+      // [delay, offset in recording, length] in seconds
+      for (const [delay, offset, length] of [
+        [1, 0.2, 5],
+        [14, 6.2, 5],
+        [33, 14, 3.6],
+      ]) {
+        const call = ctx.createBufferSource();
+        call.buffer = buffer;
+        call.connect(radio);
+        call.start(ctx.currentTime + delay, offset, length);
+        calls.push(call);
+      }
+    })
+    .catch(() => radio.disconnect()); // Rain can still play offline.
+  return () => {
+    controller.abort();
+    for (const call of calls) call.stop();
+    radio.disconnect();
+  };
+}
+
+// Short, irregular impacts on glass above the continuous rain bed.
+export function rainTap() {
+  if (!ctx || ctx.state !== "running") return;
+  const pan = Math.random() * 1.6 - 0.8;
+  voice(0, 0.045 + Math.random() * 0.08, 0.11, pan, weather, 2900);
+  voice(650 + Math.random() * 750, 0.011, 0.085, pan, weather);
+}
 export function sound(kind = "click") {
   if (!ctx) return;
   if (kind === "thunder") return voice(0, 0.85, 4, 0.6, weather, 100);

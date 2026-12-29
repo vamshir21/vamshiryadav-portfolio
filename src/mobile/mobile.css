@@ -245,27 +245,18 @@
   z-index: 7;
   border-radius: inherit;
 }
-.station.weather .wet,
-.station.weather .mist {
+.rain-window {
   position: absolute;
-  inset: 10% 0 68% 40%;
-  pointer-events: none;
-  mask-image: linear-gradient(transparent, #000 22%, #000 90%, transparent);
+  inset: 5% 2% 68% 31%;
+  overflow: hidden;
+  clip-path: polygon(0 30%, 57% 0, 72% 2%, 96% 28%, 100% 96%, 12% 100%, 9% 78%, 0 64%);
 }
-.wet {
-  background: repeating-linear-gradient(
-    96deg,
-    transparent 0 7px,
-    #dbeaff42 8px,
-    transparent 9px 21px
-  );
-  background-size: 100% 60px;
-  animation: drops 1.2s linear infinite;
-}
-@keyframes drops {
-  to {
-    background-position: 0 60px;
-  }
+.rain-window canvas,
+.rain-window .mist {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
 .mist {
   background: radial-gradient(ellipse at center, #a0bac040, transparent 57%);
@@ -623,7 +614,7 @@
 .phone.paused *:after {
   animation-play-state: paused !important;
 }
-.phone:is(.quiet, .economy) :is(.wet, .mist, .coffee-cup i),
+.phone:is(.quiet, .economy) :is(.mist, .coffee-cup i),
 .phone:is(.quiet, .economy) .book:after {
   animation: none;
 }

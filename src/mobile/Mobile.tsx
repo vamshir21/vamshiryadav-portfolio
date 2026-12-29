@@ -19,6 +19,7 @@ import {
   defaults,
   mix,
   pauseAudio,
+  startDispatch,
   read,
   save,
   sound,
@@ -115,8 +116,18 @@ export default function Mobile() {
     desktop = !room && !intro;
   const active = isApp(screen) ? screen : null;
   const muted = s.muted || s.volume === 0;
+  const [audioReady, setAudioReady] = useState(false);
+  function unlockAudio() {
+    mix(s, true);
+    setAudioReady(true);
+  }
+  const listen = audioReady && !muted && s.ambient && s.rain > 0;
+  useEffect(() => {
+    if (listen) return startDispatch();
+  }, [listen]);
+
   function change(p: Partial<Settings>) {
-    if (p.muted === false) mix(s, true);
+    if (p.muted === false) unlockAudio();
     update((values) => ({ ...values, ...p }));
   }
   function egg(key: string) {
@@ -269,11 +280,11 @@ export default function Mobile() {
         signal ? "night" : "",
       ].join(" ")}
       onPointerDownCapture={() => {
-        if (!s.muted) mix(s, true);
+        if (!s.muted) unlockAudio();
       }}
       onKeyDown={(e) => {
         if (!s.muted) {
-          mix(s, true);
+          unlockAudio();
           if (e.key.length === 1) sound();
         }
         if (e.key === "Escape") {

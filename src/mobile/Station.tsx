@@ -1,6 +1,7 @@
 import { useState, useEffect, type CSSProperties } from "react";
+import { Rain } from "./Rain";
 import { Icon } from "../Artwork";
-import { sound, type Settings } from "../audio";
+import { rainTap, sound, type Settings } from "../audio";
 
 type Props = {
   s: Settings;
@@ -29,6 +30,17 @@ export function Station({ s, enter, replay, egg, low }: Props) {
     }, 42000);
     return () => clearInterval(timer);
   }, [low, s.ambient, s.motion]);
+  const raining = s.ambient && !s.muted && s.volume > 0 && s.rain > 0;
+  useEffect(() => {
+    if (!raining) return;
+    let timer: number;
+    function tap() {
+      if (!document.hidden) rainTap();
+      timer = window.setTimeout(tap, 60 + Math.random() ** 2 * 420);
+    }
+    tap();
+    return () => clearTimeout(timer);
+  }, [raining]);
   function inspect(name: string) {
     effect(name);
     egg(name);
@@ -43,9 +55,14 @@ export function Station({ s, enter, replay, egg, low }: Props) {
         (s.ambient ? " weather" : "")
       }
     >
-      <div className="stage-art" />
-      <div className="wet" />
-      <div className="mist" />
+      <div className="stage-art">
+        {s.ambient && s.motion && (
+          <div className="rain-window">
+            <div className="mist" />
+            <Rain low={low} />
+          </div>
+        )}
+      </div>
       <button
         className="city-view"
         aria-label="Inspect skyline"
